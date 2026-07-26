@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
   GraduationCap,
@@ -10,48 +11,82 @@ import {
   Laptop,
   ArrowRight,
   Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 
+// Updated services array with detailed features instead of prices
 const services = [
   {
     icon: GraduationCap,
     title: "Assignment Writing",
     desc: "Professional assignments with plagiarism-free content.",
-    price: "From $10",
+    details: [
+      "Custom Formatting (APA, MLA, Harvard)",
+      "Free Turnitin Similarity Report",
+      "Subject-Matter Expert Writers",
+    ],
   },
   {
     icon: FileText,
     title: "Thesis Writing",
     desc: "Complete thesis writing and editing by experts.",
-    price: "From $25",
+    details: [
+      "Chapter-wise Drafting & Delivery",
+      "Data Analysis (SPSS, Python, R)",
+      "Unlimited Revisions & Formatting",
+    ],
   },
   {
     icon: Presentation,
     title: "Presentation Design",
     desc: "Modern PowerPoint presentations with animations.",
-    price: "From $15",
+    details: [
+      "Custom Premium Infographics",
+      "Detailed Speaker Notes",
+      "Corporate & Academic Templates",
+    ],
   },
   {
     icon: Code2,
     title: "Programming Projects",
     desc: "Python, Java, C++, Web Development & AI Projects.",
-    price: "From $20",
+    details: [
+      "Clean & Documented Source Code",
+      "Step-by-Step Setup Guide",
+      "Live Code Explanation Video",
+    ],
   },
   {
     icon: Globe,
     title: "Research Paper",
     desc: "IEEE, ACM and journal-ready research papers.",
-    price: "From $20",
+    details: [
+      "Targeted Journal Formatting",
+      "Comprehensive Literature Review",
+      "Peer-Review Ready Structure",
+    ],
   },
   {
     icon: Laptop,
     title: "Website Development",
     desc: "Responsive business websites and portfolios.",
-    price: "From $50",
+    details: [
+      "SEO Optimized & Mobile Responsive",
+      "Modern UI/UX (Glassmorphism, etc.)",
+      "Custom Admin Panel (CMS)",
+    ],
   },
 ];
 
 export default function Services() {
+  // State to track which card is currently expanded
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
+  const toggleDetails = (index: number) => {
+    // If the clicked card is already open, close it. Otherwise, open the clicked one.
+    setExpandedIndex(expandedIndex === index ? null : index);
+  };
+
   return (
     <section
       id="services"
@@ -114,6 +149,7 @@ export default function Services() {
         <div className="mt-20 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {services.map((service, index) => {
             const Icon = service.icon;
+            const isExpanded = expandedIndex === index;
 
             return (
               <motion.div
@@ -125,34 +161,26 @@ export default function Services() {
                   delay: index * 0.1,
                   duration: 0.6,
                 }}
-                className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 hover:border-blue-500 hover:shadow-[0_25px_60px_rgba(37,99,235,.25)]"
+                className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-8 backdrop-blur-xl transition-all duration-500 hover:border-blue-500 hover:shadow-[0_25px_60px_rgba(37,99,235,.25)]"
               >
                 {/* Animated Border */}
                 <div className="absolute inset-0 rounded-3xl border border-transparent transition-all duration-500 group-hover:border-blue-500/40" />
 
                 {/* Mouse Glow */}
-                <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">
                   <div className="absolute left-1/2 top-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
                 </div>
 
-                {/* Hover Glow */}
-                <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl opacity-0 transition duration-500 group-hover:opacity-100" />
-
                 {/* Shine Effect */}
-                <div className="absolute -left-44 top-0 h-full w-24 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100" />
+                <div className="absolute -left-44 top-0 h-full w-24 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100 pointer-events-none" />
 
-                {/* Popular Badge (Example logic: First item) */}
+                {/* Popular Badge */}
                 {index === 0 && (
                   <span className="absolute left-5 top-5 flex items-center gap-1 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 text-xs font-semibold text-yellow-400">
                     <Sparkles size={14} />
                     Popular
                   </span>
                 )}
-
-                {/* Price */}
-                <span className="absolute right-5 top-5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
-                  {service.price}
-                </span>
 
                 {/* Icon */}
                 <motion.div
@@ -164,7 +192,9 @@ export default function Services() {
                     type: "spring",
                     stiffness: 250,
                   }}
-                  className="mt-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-600/20 to-cyan-500/20 text-blue-400"
+                  className={`mt-6 flex h-16 w-16 items-center justify-center rounded-2xl border ${
+                    isExpanded ? "border-blue-400 bg-blue-500/30" : "border-blue-500/20 bg-gradient-to-br from-blue-600/20 to-cyan-500/20"
+                  } text-blue-400 transition-colors duration-300`}
                 >
                   <Icon size={30} />
                 </motion.div>
@@ -175,16 +205,50 @@ export default function Services() {
                 </h3>
 
                 {/* Description */}
-                <p className="mt-5 leading-7 text-slate-400">
+                <p className="mt-3 leading-7 text-slate-400">
                   {service.desc}
                 </p>
 
-                {/* Button */}
-                <button className="mt-8 inline-flex items-center font-semibold text-blue-400 transition-all duration-300 group-hover:text-white">
-                  Learn More
+                {/* Expandable Details Section */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                      animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                      exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pt-2 border-t border-slate-800/60">
+                        <ul className="space-y-3 mt-4">
+                          {service.details.map((detail, idx) => (
+                            <motion.li
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: idx * 0.1 }}
+                              key={idx}
+                              className="flex items-start gap-3 text-sm text-slate-300"
+                            >
+                              <CheckCircle2 size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                              <span className="leading-snug">{detail}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Learn More Toggle Button */}
+                <button
+                  onClick={() => toggleDetails(index)}
+                  className="relative z-10 mt-8 inline-flex items-center font-semibold text-blue-400 transition-all duration-300 hover:text-blue-300 focus:outline-none"
+                >
+                  {isExpanded ? "Show Less" : "Learn More"}
                   <ArrowRight
                     size={18}
-                    className="ml-2 transition-transform duration-300 group-hover:translate-x-2"
+                    className={`ml-2 transition-transform duration-300 ${
+                      isExpanded ? "rotate-90" : "group-hover:translate-x-2"
+                    }`}
                   />
                 </button>
               </motion.div>

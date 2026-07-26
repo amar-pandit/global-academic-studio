@@ -11,6 +11,7 @@ const testimonials = [
     rating: 5,
     review:
       "Excellent service! My thesis was delivered before the deadline with outstanding quality and zero plagiarism.",
+    avatar: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     name: "Emma Wilson",
@@ -19,6 +20,7 @@ const testimonials = [
     rating: 5,
     review:
       "Highly professional team. Communication was smooth and the assignment exceeded my expectations.",
+    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
     name: "Rahul Sharma",
@@ -27,6 +29,7 @@ const testimonials = [
     rating: 5,
     review:
       "They built my project exactly as requested. Clean code, proper documentation, and great support.",
+    avatar: "https://randomuser.me/api/portraits/men/65.jpg",
   },
   {
     name: "Sophia Brown",
@@ -35,6 +38,7 @@ const testimonials = [
     rating: 5,
     review:
       "Amazing design quality. The website looks modern, responsive, and performs perfectly.",
+    avatar: "https://randomuser.me/api/portraits/women/68.jpg",
   },
   {
     name: "Daniel Kim",
@@ -43,6 +47,7 @@ const testimonials = [
     rating: 5,
     review:
       "Very reliable service. The research paper was well-written and properly referenced.",
+    avatar: "https://randomuser.me/api/portraits/men/46.jpg",
   },
   {
     name: "Aarav Singh",
@@ -51,6 +56,7 @@ const testimonials = [
     rating: 5,
     review:
       "Fast delivery, professional writing, and excellent customer support throughout the project.",
+    avatar: "https://randomuser.me/api/portraits/men/86.jpg",
   },
 ];
 
@@ -221,15 +227,19 @@ export default function Testimonials() {
                 "{item.review}"
               </p>
 
-              {/* User Details */}
+              {/* User Details with Real Profile Picture (DP) */}
               <div className="mt-8 flex items-center justify-between border-t border-slate-800 pt-6 relative z-10">
                 <div>
                   <h3 className="text-xl font-bold text-white">{item.name}</h3>
                   <p className="mt-1 text-sm text-slate-400">{item.country}</p>
                   <p className="mt-2 text-blue-400">{item.service}</p>
                 </div>
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-xl font-bold text-white shadow-lg">
-                  {item.name.charAt(0)}
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-blue-500/40 shadow-lg">
+                  <img
+                    src={item.avatar}
+                    alt={item.name}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </div>
             </motion.div>
